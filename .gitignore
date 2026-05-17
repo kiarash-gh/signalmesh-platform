@@ -1,0 +1,96 @@
+
+
+
+Claim offer
+give me django and go git ignore
+
+Here’s a solid combined .gitignore for a project that uses Django + Go:
+
+# =========================
+# Python / Django
+# =========================
+
+# Byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# Django stuff
+*.log
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+static/
+
+# Django secret / env files
+.env
+.env.*
+
+# Migrations (optional - uncomment if you DON'T want to track them)
+# */migrations/*.py
+# */migrations/*.pyc
+# !*/migrations/__init__.py
+
+# Test / coverage
+htmlcov/
+.coverage
+.pytest_cache/
+.tox/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+
+# =========================
+# Go
+# =========================
+
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+
+# Go build output
+/bin/
+/dist/
+/build/
+
+# Go modules cache (rarely needed, but optional)
+go.work
+go.work.sum
+
+# Test cache
+*.out
+
+# Vendor (if you use vendoring)
+vendor/
+
+# Go coverage
+coverage.out
+
+
+# =========================
+# OS files
+# =========================
+
+.DS_Store
+Thumbs.db
+If you want, I can also:
+
+split Django and Go into separate repos structure (best practice for real production)
+
+or design a monorepo layout (backend Django + realtime Go service) which fits your chat app idea really well
+
+

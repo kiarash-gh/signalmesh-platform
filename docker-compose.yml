@@ -1,0 +1,32 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: signalmesh-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: signalmesh
+      POSTGRES_USER: signalmesh
+      POSTGRES_PASSWORD: signalmesh
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7
+    container_name: signalmesh-redis
+    restart: always
+    ports:
+      - "6379:6379"
+
+  backend:
+    build: ./backend
+    container_name: signalmesh-backend
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
